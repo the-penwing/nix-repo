@@ -5,13 +5,13 @@ workflows:
       - event: push
         branch: main
     engine: microvm
-    image: nixos
+    image: nixos-x86_64
     dependencies: [cachix]
     substituters:
       https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
     steps:
       - name: build
-        command: nix build .#blackjack-rs --accept-flake-config
+        command: nix build .#packages.x86_64-linux.blackjack-rs --accept-flake-config
       - name: push
         command: cachix push the-penwing ./result
 
@@ -20,13 +20,13 @@ workflows:
       - event: push
         branch: main
     engine: microvm
-    image: nixos
+    image: nixos-x86_64
     dependencies: [cachix]
     substituters:
       https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
     steps:
       - name: build
-        command: nix build .#blackjack-slint --accept-flake-config
+        command: nix build .#packages.x86_64-linux.blackjack-slint --accept-flake-config
       - name: push
         command: cachix push the-penwing ./result
 
@@ -35,12 +35,12 @@ workflows:
       - event: push
         branch: main
     engine: microvm
-    image: nixos
+    image: nixos-x86_64
     dependencies: [cachix]
     substituters:
       https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
     steps:
       - name: build
-        command: nix build .#lua-dungeon-crawler --accept-flake-config
+        command: nix build .#packages.x86_64-linux.lua-dungeon-crawler --accept-flake-config
       - name: push
         command: cachix push the-penwing ./result

@@ -1,0 +1,43 @@
+# .tangled/workflows/build.yml
+workflows:
+  blackjack-rs:
+    when:
+      - event: ["manual"]
+    engine: "microvm"
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
+    steps:
+      - name: build
+        command: nix build .#blackjack-rs
+      - name: push
+        command: cachix push the-penwing ./result
+
+  blackjack-slint:
+    when:
+      - event: ["manual"]
+    engine: "microvm"
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
+    steps:
+      - name: build
+        command: nix build .#blackjack-slint
+      - name: push
+        command: cachix push the-penwing ./result
+
+  lua-dungeon-crawler:
+    when:
+      - event: ["manual"]
+    engine: "microvm"
+    image: nixos
+    dependencies: [cachix]
+    substituters:
+      https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
+    steps:
+      - name: build
+        command: nix build .#lua-dungeon-crawler
+      - name: push
+        command: cachix push the-penwing ./result

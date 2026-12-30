@@ -15,15 +15,11 @@
   }:
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = nixpkgs.lib.systems.flakeExposed;
-      perSystem = {
-        pkgs,
-        system,
-        ...
-      }: {
+      perSystem = {pkgs, ...}: {
         packages = import ./pkgs {inherit pkgs;};
       };
       flake = {
-        overlays.default = final: prev: import ./pkgs {pkgs = final;};
+        overlays.default = final: _: import ./pkgs {pkgs = final;};
       };
     };
 }

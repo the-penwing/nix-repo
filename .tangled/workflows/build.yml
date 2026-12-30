@@ -2,8 +2,9 @@
 workflows:
   blackjack-rs:
     when:
-      - event: ["manual"]
-    engine: "microvm"
+      - event: push
+        branch: main
+    engine: microvm
     image: nixos
     dependencies: [cachix]
     substituters:
@@ -16,8 +17,9 @@ workflows:
 
   blackjack-slint:
     when:
-      - event: ["manual"]
-    engine: "microvm"
+      - event: push
+        branch: main
+    engine: microvm
     image: nixos
     dependencies: [cachix]
     substituters:
@@ -30,8 +32,9 @@ workflows:
 
   lua-dungeon-crawler:
     when:
-      - event: ["manual"]
-    engine: "microvm"
+      - event: push
+        branch: main
+    engine: microvm
     image: nixos
     dependencies: [cachix]
     substituters:

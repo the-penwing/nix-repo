@@ -11,7 +11,7 @@ workflows:
       https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
     steps:
       - name: build
-        command: nix build .#blackjack-rs
+        command: nix build .#blackjack-rs --accept-flake-config
       - name: push
         command: cachix push the-penwing ./result
 
@@ -26,7 +26,7 @@ workflows:
       https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
     steps:
       - name: build
-        command: nix build .#blackjack-slint
+        command: nix build .#blackjack-slint --accept-flake-config
       - name: push
         command: cachix push the-penwing ./result
 
@@ -41,6 +41,6 @@ workflows:
       https://the-penwing.cachix.org: "the-penwing.cachix.org-1:b1OsSQhQU/bhmwDiMuStEovsvUIzVPYVfZt289btWAg="
     steps:
       - name: build
-        command: nix build .#lua-dungeon-crawler
+        command: nix build .#lua-dungeon-crawler --accept-flake-config
       - name: push
         command: cachix push the-penwing ./result

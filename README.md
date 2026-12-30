@@ -13,12 +13,12 @@ The cache is hosted on [cachix](https://the-penwing.cachix.org), instructions fo
 
 ## Usage
 
-    nix run github:the-penwing/nix-repo#blackjack-rs
-    nix build github:the-penwing/nix-repo#lua-dungeon-crawler
+    nix run git+https://tangled.org/thepenwing.tngl.sh/nix-repo#blackjack-rs
+    nix build git+https://tangled.org/thepenwing.tngl.sh/nix-repo#lua-dungeon-crawler
 
 Or add it as a flake input to your system config:
 
-    inputs.the-penwing.url = "github:the-penwing/nix-repo";
+    inputs.the-penwing.url = "git+https://tangled.org/thepenwing.tngl.sh/nix-repo";
 
 then reference `the-penwing.packages.<system>.<name>` or apply
 `the-penwing.overlays.default` to your own `pkgs`.
